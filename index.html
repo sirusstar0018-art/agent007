@@ -1,1 +1,108 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENT 007 | Classified</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:#e4c46a;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px
+}
+.card{
+ width:100%;max-width:420px;border:2px solid #c9a44c;
+ border-radius:16px;padding:25px;
+ background:linear-gradient(145deg,#17130b,#050505);
+ box-shadow:0 0 30px #b38b3433
+}
+.top{text-align:center;border-bottom:1px solid #8d7135;padding-bottom:18px}
+.logo{font-size:35px;font-weight:900;letter-spacing:8px}
+.small{font-size:11px;letter-spacing:4px;color:#aaa}
+h1{text-align:center;font-size:24px;letter-spacing:3px}
+.photo{
+ width:105px;height:105px;border:2px solid #c9a44c;
+ border-radius:50%;margin:20px auto;display:flex;
+ align-items:center;justify-content:center;
+ font-size:42px;background:#242016
+}
+.info{border-top:1px solid #594722;padding:12px 0}
+.info span{color:#aaa;font-size:12px;display:block}
+.info strong{font-size:17px}
+.status{text-align:center;padding:15px;border:1px solid #594722;
+ margin-top:15px;border-radius:8px;font-weight:bold}
+#status{font-size:20px}
+.active{color:#54e58b}
+.offline{color:#ff5555}
+.warning{text-align:center;color:#aaa;font-size:10px;
+ margin-top:20px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="top">
+  <div class="logo">007</div>
+  <div class="small">CLASSIFIED AGENT PROFILE</div>
+ </div>
+
+ <h1>AGENT DOSSIER</h1>
+ <div class="photo">🕵️</div>
+
+ <div class="info">
+  <span>CODENAME</span>
+  <strong>AGENT 007</strong>
+ </div>
+ <div class="info">
+  <span>DEPARTMENT</span>
+  <strong>FICTIONAL AGENT DIVISION</strong>
+ </div>
+ <div class="info">
+  <span>IDENTIFICATION</span>
+  <strong>AG-007</strong>
+ </div>
+ <div class="info">
+  <span>CLEARANCE</span>
+  <strong>ROLEPLAY ONLY</strong>
+ </div>
+
+ <div class="status">
+  SYSTEM STATUS<br>
+  <div id="status">CHECKING...</div>
+ </div>
+
+ <div class="warning">
+  FICTIONAL DESIGN • NOT AN OFFICIAL CREDENTIAL
+ </div>
+</div>
+
+<script>
+async function checkStatus(){
+ const el=document.getElementById("status");
+ try{
+  const response=await fetch(
+   "https://raw.githubusercontent.com/sirusstar0018-art/agent007/main/status.json?t="+Date.now(),
+   {cache:"no-store"}
+  );
+  if(!response.ok)throw new Error();
+  const data=await response.json();
+
+  if(data.active===true){
+   el.textContent="● ACTIVE";
+   el.className="active";
+  }else{
+   el.textContent="● ACCESS OFFLINE";
+   el.className="offline";
+  }
+ }catch(e){
+  el.textContent="● STATUS UNAVAILABLE";
+  el.className="offline";
+ }
+}
+checkStatus();
+setInterval(checkStatus,10000);
+</script>
+</body>
+</html>
